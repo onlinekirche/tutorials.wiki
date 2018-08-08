@@ -45,7 +45,7 @@ bin/run.sh
 ```
 * Abbruch mit `Ctrl+C`, aus der etherpad shell rausgehen `exit`
 
-## etherpad-lite konfigurieren
+## etherpad-lite Grundkonfiguration
 
 ### Datenbank via mysql einrichten
   * Datanbankname ggf. anpassen `my-etherpad_lite_db`
@@ -76,6 +76,7 @@ nano settings.json
                   "charset" : "utf8mb4"
                },
 ```
+* Aus der etherpad shell wieder herausgehen `exit`
  
 ### Systemstart einrichten
 * Datei anlegen
@@ -99,3 +100,11 @@ Restart=always
 [Install]
 WantedBy=multi-user.target
 ```
+
+### Installation abschließen
+
+* Aktivieren `sudo systemctl enable etherpad.service`
+* Check `sudo systemctl status etherpad.service`
+* start/stop `sudo systemctl start etherpad.service`
+* Auf production mode umstellen (erfordert danach Neustart von etherpd-lite): `export NODE_ENV=production`
+* Jetzt sollte etherpad-lite unter `http://mydomain.org:9001` erreichbar sein
