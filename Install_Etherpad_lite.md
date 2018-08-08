@@ -77,7 +77,8 @@ nano settings.json
                },
 ```
  
-### Systemstart einrichten, Datei anlegen
+### Systemstart einrichten
+* Datei anlegen
 ```
 sudo nano /etc/systemd/system/etherpad.service
 ```
