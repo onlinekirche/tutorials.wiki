@@ -3,7 +3,8 @@ Ein sog. [etherpd](http://etherpad.org/) ist ein einfacher Online-Editor zur gem
 ## Voraussetzungen
 
  * LAMP-Server, hier ein virtual ubuntu linux 16.04
- * Benötigt Node.js
+ * Benötigt: Node.js
+ * Korrekte SSL-Einrichtung des apache Webservers inkl. gültiger vorhandener SSL-Zertifikate
 
 ## Installation von Node.js
 
@@ -123,3 +124,8 @@ nano settings.json
 ```
 "title": "mytitle",
 "defaultPadText" :
+```
+
+## Apache Reverse-Proxy für Unterverzeichnis via SSL einrichten (nicht via Subdomain)
+
+Um eine sichere Verbindung zu etherpad-lite herzustellen ist eine funktionierende SSL-Konfiguration Voraussetzung
