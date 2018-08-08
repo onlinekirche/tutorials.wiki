@@ -47,7 +47,7 @@ bin/run.sh
 
 ## etherpad-lite konfigurieren
 
-* Datenbank via mysql einrichten
+### Datenbank via mysql einrichten
   * Datanbankname ggf. anpassen `my-etherpad_lite_db`
   * Benutzername ggf. anpassen `my-etherpad-user`
   * Passwort anpassen `my-password`
@@ -77,7 +77,7 @@ nano settings.json
                },
 ```
  
- * Systemstart einrichten, Datei anlegen
+### Systemstart einrichten, Datei anlegen
 ```
 sudo nano /etc/systemd/system/etherpad.service
 ```
