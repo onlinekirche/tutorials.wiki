@@ -16,10 +16,9 @@ Ein sog. [etherpd](http://etherpad.org/) ist ein einfacher Online-Editor zur gem
  ```
    sudo apt-get install gcc g++ make
  ```
- * Herunterladen der aktuellen 10er-Version:
+ * Herunterladen der aktuellen 10er-Version von Node.js:
  ```
  curl -sL https://deb.nodesource.com/setup_10.x | sudo -E bash -
-
  ```
 
  * Installation von Node.js
