@@ -73,4 +73,25 @@ nano settings.json
                   "charset" : "utf8mb4"
                },
 ```
+ 
+ * Systemstart einrichten, Datei anlegen
+```
+sudo nano /etc/systemd/system/etherpad.service
+```
+* Eintragen
+```
+[Unit]
+Description=Etherpad
+After=syslog.target network.target
 
+[Service]
+Type=simple
+User=etherpad
+Group=etherpad
+WorkingDirectory=/opt/etherpad/etherpad-lite
+ExecStart=/usr/bin/nodejs /opt/etherpad/etherpad-lite/node_modules/ep_etherpad-lite/node/server.js
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
