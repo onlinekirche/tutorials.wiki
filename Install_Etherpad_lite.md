@@ -32,8 +32,9 @@ sudo apt-get install -y nodejs
 
 ## etherpad-lite installieren
 
-etherpad-lite wird in einem eigenen Benutzer und home installiert.
-Installation in `/opt/etherpad`, Wechsel in dieses home und Arbeit unter dem Benutzer `etherpad`
+etherpad-lite wird unter einem eigenen Benutzer und in einem eigenen home installiert.
+
+* Installation in `/opt/etherpad`, Wechsel in dieses home und Arbeit unter dem Benutzer `etherpad`
 
 ```
 sudo adduser --system --home=/opt/etherpad --group etherpad
