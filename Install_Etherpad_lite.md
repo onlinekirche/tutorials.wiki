@@ -12,16 +12,16 @@ Ein sog. [etherpd](http://etherpad.org/) ist ein einfacher Online-Editor zur gem
  ```
   sudo apt install git curl python libssl-dev pkg-config build-essential
  ```
- * Pruefen ob schon `gcc`installiert, wenn nicht installieren: 
+* Pruefen ob schon `gcc`installiert, wenn nicht installieren: 
  ```
    sudo apt-get install gcc g++ make
  ```
- * Herunterladen der aktuellen 10er-Version von Node.js:
+* Herunterladen der aktuellen 10er-Version von Node.js:
  ```
  curl -sL https://deb.nodesource.com/setup_10.x | sudo -E bash -
  ```
 
- * Installation von Node.js
+* Installation von Node.js
 
  ```
 sudo apt-get install -y nodejs
