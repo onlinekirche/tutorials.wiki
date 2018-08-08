@@ -125,6 +125,7 @@ nano settings.json
 "title": "mytitle",
 "defaultPadText" :
 ```
+* Aus der etherpad shell wieder herausgehen `exit`
 
 ## Apache Reverse-Proxy für Unterverzeichnis via SSL einrichten (nicht via Subdomain)
 
@@ -132,6 +133,7 @@ Um eine sichere Verbindung zu etherpad-lite herzustellen ist eine funktionierend
 
 ### Vorbereitung
  * Anpassung der ethrpad-lite Konfiguration
+
 Zu etherpad Benutzer und home wechseln, Konfigurationsdatei bearbeiten
 ```
 sudo su - etherpad -s /bin/bash
@@ -145,4 +147,42 @@ IP and port which etherpad should bind at
 "trustProxy" : true,
 
 ```
+* Aus der etherpad shell wieder herausgehen `exit`
+
 Die Umstellung von `0.0.0.1` auf `127.0.0.1` unterbindet die Erreichbarkeit via `http://mydomain.org:9001`
+
+### Apache vhost Konfiguration
+
+* Entsprechende vhost-Datei bearbeiten 
+
+```
+sudo nano /etc/apache2/sites-available/myvhost
+```
+ * Folgende Proxy-Configuration eintragen
+
+```
+ProxyVia On
+        ProxyRequests Off
+        ProxyPreserveHost on
+
+        <Location /pad/>
+            ProxyPass http://127.0.0.1:9001/ retry=0 timeout=30
+            ProxyPassReverse http://127.0.0.1:9001/
+        </Location>
+
+        <Location /pad/socket.io>
+            RewriteEngine On
+            RewriteCond %{QUERY_STRING} transport=websocket    [NC]
+            RewriteRule /(.*) ws://127.0.0.1:9001/socket.io/$1 [P,L]
+            ProxyPass http://127.0.0.1:9001/socket.io retry=0 timeout=30
+            ProxyPassReverse http://127.0.0.1:9001/socket.io
+        </Location>
+
+
+        <Proxy *>
+            Options FollowSymLinks MultiViews
+            AllowOverride All
+            Order allow,deny
+            allow from all
+        </Proxy>
+```
