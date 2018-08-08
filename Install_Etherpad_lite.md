@@ -4,7 +4,7 @@ Ein sog. [etherpd](http://etherpad.org/) ist ein einfacher Online-Editor zur gem
 
  * LAMP-Server, hier ein virtual ubuntu linux 16.04
  * Benötigt: Node.js
- * Korrekte SSL-Einrichtung des apache Webservers inkl. gültiger vorhandener SSL-Zertifikate
+ * Korrekte SSL-Einrichtung des apache Webservers inkl. gültiger, vorhandener SSL-Zertifikate
 
 ## Installation von Node.js
 
