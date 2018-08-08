@@ -194,3 +194,11 @@ sudo systemctl stop etherpad.service
 sudo systemctl restart apache2
 sudo systemctl start etherpad.service
 ```
+
+## Reverse-Proxy Konfiguration für PlugIn MyPads
+
+In etherpad-lite können diverse PlugIns installiert werden. Die Installation erfolgt über den etherpad-lite Web-Admin. Ein nützliches PlgIn ist [MyPads](https://git.framasoft.org/framasoft/Etherpad/ep_mypads). Es ermöglicht etherpads in Ordnern mit Nutzerberechtigungen verwalten zu können. Standardmäßig ist es für die Nutzung eines etherpad-lite unter einer Subdomain konfiguriert. Um es auch mit einem Revers-Proxy auf ein Unterverzeichnis nutzen zu können, muss die vhost-Konfiguration des apache um folgenden eintrag ergänzt werden:
+
+```
+Redirect permanent /mypads /pad/mypads
+```
