@@ -156,7 +156,7 @@ Die Umstellung von `0.0.0.1` auf `127.0.0.1` unterbindet die Erreichbarkeit via 
 * Entsprechende vhost-Datei bearbeiten 
 
 ```
-sudo nano /etc/apache2/sites-available/myvhost
+sudo nano /etc/apache2/sites-available/my-vhost
 ```
  * Folgende Proxy-Configuration eintragen
 
@@ -197,7 +197,14 @@ sudo systemctl start etherpad.service
 
 ## Reverse-Proxy Konfiguration für PlugIn MyPads
 
-In etherpad-lite können diverse PlugIns installiert werden. Die Installation erfolgt über den etherpad-lite Web-Admin. Ein nützliches PlgIn ist [MyPads](https://git.framasoft.org/framasoft/Etherpad/ep_mypads). Es ermöglicht etherpads in Ordnern mit Nutzerberechtigungen verwalten zu können. Standardmäßig ist es für die Nutzung eines etherpad-lite unter einer Subdomain konfiguriert. Um es auch mit einem Revers-Proxy auf ein Unterverzeichnis nutzen zu können, muss die vhost-Konfiguration des apache um folgenden eintrag ergänzt werden:
+In etherpad-lite können diverse PlugIns installiert werden. Die Installation erfolgt über den etherpad-lite Web-Admin. Ein nützliches PlugIn ist [MyPads](https://git.framasoft.org/framasoft/Etherpad/ep_mypads). Es ermöglicht etherpads in Ordnern mit Nutzerberechtigungen verwalten zu können. Standardmäßig ist es für die Nutzung eines etherpad-lite unter einer Subdomain konfiguriert. Um es auch mit einem Revers-Proxy auf ein Unterverzeichnis nutzen zu können, muss die vhost-Konfiguration des apache um ergänzt werden:
+
+* Entsprechende vhost-Datei bearbeiten 
+
+```
+sudo nano /etc/apache2/sites-available/my-vhost
+```
+* Eintragen nach `ProxyPreserveHost on`
 
 ```
 Redirect permanent /mypads /pad/mypads
