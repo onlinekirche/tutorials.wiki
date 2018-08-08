@@ -53,5 +53,24 @@ bin/run.sh
 mysql -u root -p
 create database `my-etherpad_lite_db`;
 grant CREATE,ALTER,SELECT,INSERT,UPDATE,DELETE on `etherpad_lite_db`.* to 'my-etherpad-user'@'localhost' identified by 'my-password';
-
 ```
+
+* In etherpad-config auf MySql-DB umstellen
+```
+sudo su - etherpad -s /bin/bash
+cd etherpad-lite
+nano settings.json
+```
+ * In `settings.json` Abschnitt `"dbType" : "mysql"` suchen und entsprechend der Zugansdaten oben anpassen
+```
+"dbType" : "mysql",
+//the database specific settings
+"dbSettings" : {
+                 "user"    : "my-etherpad-user",
+                  "host"    : "localhost",
+                  "password": "my-password",
+                  "database": "my-etherpad_lite_db",
+                  "charset" : "utf8mb4"
+               },
+```
+
