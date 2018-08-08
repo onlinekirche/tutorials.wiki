@@ -12,11 +12,11 @@ Ein sog. [etherpd](http://etherpad.org/) ist ein einfacher Online-Editor zur gem
  ```
   sudo apt install git curl python libssl-dev pkg-config build-essential
  ```
-* Pruefen ob schon `gcc`installiert, wenn nicht installieren: 
+* Pruefen ob schon `gcc`installiert, wenn nicht installieren
  ```
    sudo apt-get install gcc g++ make
  ```
-* Herunterladen der aktuellen 10er-Version von Node.js:
+* Herunterladen der aktuellen 10er-Version von Node.js
  ```
  curl -sL https://deb.nodesource.com/setup_10.x | sudo -E bash -
  ```
@@ -28,3 +28,29 @@ sudo apt-get install -y nodejs
  ```
 
  * Installierte Version checken: `nodejs -v`
+
+
+## etherpad-lite installieren
+
+etherpad-lite wird in einem eigenen Benutzer und home installiert.
+Installation in `/opt/etherpad`, Wechsel in dieses home und Arbeit unter dem Benutzer `etherpad`
+
+```
+sudo adduser --system --home=/opt/etherpad --group etherpad
+sudo su - etherpad -s /bin/bash
+git clone git://github.com/ether/etherpad-lite.git
+cd etherpad-lite
+bin/run.sh
+```
+* Abbruch mit `Ctrl+C`, aus der etherpad shell rausgehen `exit`
+* Datenbank via mysql einrichten
+  * Datanbankname ggf. anpassen `my-etherpad_lite_db`
+  * Benutzername ggf. anpassen `my-etherpad-user`
+  * Passwort anpassen `my-password`
+
+```
+mysql -u root -p
+create database `my-etherpad_lite_db`;
+grant CREATE,ALTER,SELECT,INSERT,UPDATE,DELETE on `etherpad_lite_db`.* to 'my-etherpad-user'@'localhost' identified by 'my-password';
+
+```
