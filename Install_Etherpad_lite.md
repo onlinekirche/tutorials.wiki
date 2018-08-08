@@ -186,3 +186,11 @@ ProxyVia On
             allow from all
         </Proxy>
 ```
+
+* Abschluß mit Neustart des apache und etherpad-lite
+
+```
+sudo systemctl stop etherpad.service
+sudo systemctl restart apache2
+sudo systemctl start etherpad.service
+```
