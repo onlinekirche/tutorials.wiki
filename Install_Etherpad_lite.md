@@ -44,6 +44,9 @@ cd etherpad-lite
 bin/run.sh
 ```
 * Abbruch mit `Ctrl+C`, aus der etherpad shell rausgehen `exit`
+
+## etherpad-lite konfigurieren
+
 * Datenbank via mysql einrichten
   * Datanbankname ggf. anpassen `my-etherpad_lite_db`
   * Benutzername ggf. anpassen `my-etherpad-user`
