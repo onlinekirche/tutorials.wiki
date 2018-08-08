@@ -209,3 +209,4 @@ sudo nano /etc/apache2/sites-available/my-vhost
 ```
 Redirect permanent /mypads /pad/mypads
 ```
+Natürlich muss danach ein Neustart des apache und etherpad-lite durchgeführt werden, siehe oben.
