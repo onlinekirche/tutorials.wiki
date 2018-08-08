@@ -128,4 +128,21 @@ nano settings.json
 
 ## Apache Reverse-Proxy für Unterverzeichnis via SSL einrichten (nicht via Subdomain)
 
-Um eine sichere Verbindung zu etherpad-lite herzustellen ist eine funktionierende SSL-Konfiguration Voraussetzung
+Um eine sichere Verbindung zu etherpad-lite herzustellen ist eine funktionierende SSL-Konfiguration Voraussetzung. Die Einrichtung eines Reverse-Proxy ermöglicht den Transportverschlüsselten Zugriff auf die etherpad-lite-Instanz über einen URL `https://mydomain.org/my-etherpad-lite` statt der Angabe eines Ports `http://mydomain.org:9001`
+
+### Vorbereitung
+ * Anpassung der ethrpad-lite Konfiguration
+Zu etherpad Benutzer und home wechseln, Konfigurationsdatei bearbeiten
+```
+sudo su - etherpad -s /bin/bash
+cd etherpad-lite
+nano settings.json
+```
+* Änderungen
+```
+IP and port which etherpad should bind at
+"ip": "127.0.0.1",
+"trustProxy" : true,
+
+```
+Die Umstellung von `0.0.0.1` auf `127.0.0.1` unterbindet die Erreichbarkeit via `http://mydomain.org:9001`
