@@ -59,6 +59,8 @@ grant CREATE,ALTER,SELECT,INSERT,UPDATE,DELETE on `etherpad_lite_db`.* to 'my-et
 ```
 
 * In etherpad-config auf MySql-DB umstellen
+
+Zu etherpad Benutzer und home wechseln, Konfigurationsdatei bearbeiten
 ```
 sudo su - etherpad -s /bin/bash
 cd etherpad-lite
@@ -108,3 +110,16 @@ WantedBy=multi-user.target
 * start/stop `sudo systemctl start etherpad.service`
 * Auf production mode umstellen (erfordert danach Neustart von etherpd-lite): `export NODE_ENV=production`
 * Jetzt sollte etherpad-lite unter `http://mydomain.org:9001` erreichbar sein
+
+## etherpad-lite allgemeine Konfiguration
+
+Zu etherpad Benutzer und home wechseln, Konfigurationsdatei bearbeiten
+```
+sudo su - etherpad -s /bin/bash
+cd etherpad-lite
+nano settings.json
+```
+* Änderungen, z.B. in diesen Abschnitten
+```
+"title": "mytitle",
+"defaultPadText" :
