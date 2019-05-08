@@ -67,7 +67,7 @@ sudo su - etherpad -s /bin/bash
 cd etherpad-lite
 nano settings.json
 ```
- * In `settings.json` Abschnitt `"dbType" : "mysql"` suchen und entsprechend der Zugansdaten oben anpassen
+ * In `settings.json` Abschnitt `"dbType" : "mysql"` suchen und entsprechend der Zugangsdaten oben anpassen, die voreingestellte *dirty-db* auskommentieren und die Auskommentierung beim Abschnitt *mysql* aufheben 
 ```
 "dbType" : "mysql",
 //the database specific settings
