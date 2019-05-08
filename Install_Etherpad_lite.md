@@ -1,4 +1,4 @@
-Ein sog. [etherpd](http://etherpad.org/) ist ein einfacher Online-Editor zur gemeinsamen Bearbeitung von Text-Dokumenten. Dies ist die Dokumentation der Installation auf einem Standard-Server.
+Ein sog. [etherpad](http://etherpad.org/) ist ein einfacher Online-Editor zur gemeinsamen Bearbeitung von Text-Dokumenten. Dies ist die Dokumentation der Installation auf einem Standard-Server.
 
 ## Voraussetzungen
 
