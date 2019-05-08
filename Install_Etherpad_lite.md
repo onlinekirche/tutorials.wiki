@@ -153,6 +153,13 @@ Die Umstellung von `0.0.0.1` auf `127.0.0.1` unterbindet die Erreichbarkeit via 
 
 ### Apache vhost Konfiguration
 
+* Prüfung bzw. Installation der Proxy-Module
+```
+sudo a2enmod proxy
+sudo a2enmod proxy_http
+sudo systemctl restart apache2
+```
+ 
 * Entsprechende vhost-Datei bearbeiten 
 
 ```
