@@ -165,7 +165,7 @@ sudo systemctl restart apache2
 ```
 sudo nano /etc/apache2/sites-available/my-vhost
 ```
- * Folgende Proxy-Configuration eintragen
+ * Folgende Proxy-Configuration eintragen (Die Angabe bei *Location*, hier `/pad/` definiert den Pfad unter dem Etherpad erreichbar wird)
 
 ```
 ProxyVia On
